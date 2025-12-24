@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ramgarh Nagarik Parishad | Winter Picnic 2026</title>
+    <meta name="theme-color" content="#1a4d2e">
+    <meta name="description" content="Winter Picnic 2026 Registration - Ramgarh Nagarik Parishad">
+    
+    <style>
+        /* * ==============================================
+         * 1. CORE VARIABLES & TYPOGRAPHY
+         * ==============================================
+         */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Gotu&family=Yantramanav:wght@300;400;700&display=swap');
+
+        :root {
+            /* Extracted from RNP Logo & Hero Image */
+            --c-primary: #1a4d2e;      /* Deep Forest Green */
+            --c-primary-dark: #0f2e1b;
+            --c-accent: #d4af37;       /* Royal Gold */
+            --c-accent-glow: #f9d878;
+            --c-bg: #fcfbf9;
+            --c-text: #2c2c2c;
+            
+            --glass: rgba(255, 255, 255, 0.90);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            
+            --font-main: 'Yantramanav', sans-serif;
+            --font-heading: 'Gotu', sans-serif;
+            --font-en: 'Cinzel', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body { 
+            background: var(--c-bg); 
+            color: var(--c-text); 
+            font-family: var(--font-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: var(--font-heading); color: var(--c-primary); line-height: 1.2; }
+        .en { font-family: var(--font-en); letter-spacing: 1px; }
+        .gold { color: var(--c-accent); }
+
+        /* ==============================================
+         * 2. CUSTOM UI COMPONENTS
+         * ==============================================
+         */
+        
+        /* PRELOADER */
+        #preloader {
+            position: fixed; inset: 0; background: var(--c-primary-dark);
+            z-index: 9999; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center;
+            transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        .loader-logo { width: 120px; animation: pulse 2s infinite; margin-bottom: 20px;}
+        
+        /* HERO SECTION */
+        header {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute; inset: 0;
+            background-image: url('https://i.postimg.cc/MKx4r9Sb/image.png');
+            background-size: cover;
+            background-position: center bottom;
+            filter: brightness(0.6);
+            transform: scale(1.1);
+            transition: transform 0.1s linear; /* Parallax target */
+        }
+
+        .hero-content {
+            position: relative; z-index: 2; text-align: center; color: white;
+            padding: 20px;
+            max-width: 800px;
+            animation: slideUp 1s ease-out 0.5s backwards;
+        }
+
+        .main-logo {
+            width: 140px; margin-bottom: 20px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: #fff;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        /* COUNTDOWN TIMER */
+        .timer-box {
+            display: flex; gap: 15px; justify-content: center; margin-top: 30px;
+        }
+        .time-unit {
+            background: rgba(0,0,0,0.4); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 15px; border-radius: 8px; text-align: center;
+            min-width: 70px;
+        }
+        .time-val { font-size: 1.5rem; font-weight: 700; color: var(--c-accent); display: block; font-family: var(--font-en); }
+        .time-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.8); }
+
+        /* SECTIONS */
+        section { padding: 80px 20px; position: relative; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        
+        .section-head { text-align: center; margin-bottom: 60px; }
+        .section-head h2 { font-size: 2.5rem; position: relative; display: inline-block; }
+        .section-head h2::after {
+            content: ''; display: block; width: 60px; height: 3px; 
+            background: var(--c-accent); margin: 10px auto;
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+        }
+        
+        .feature-card {
+            background: white; border-radius: 16px; overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover { transform: translateY(-10px); }
+        
+        .card-img { height: 200px; width: 100%; object-fit: cover; }
+        .card-body { padding: 30px; }
+
+        /* REGISTRATION FORM */
+        .reg-wrapper {
+            background: white; border-radius: 20px; box-shadow: var(--shadow);
+            overflow: hidden; display: flex; flex-wrap: wrap;
+        }
+        .reg-visual {
+            flex: 1; min-width: 300px; background: var(--c-primary);
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px; position: relative;
+        }
+        .reg-visual::before {
+            content:''; position: absolute; inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1542665094-c353a2064662?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover; opacity: 0.2;
+        }
+        .reg-form { flex: 1.5; min-width: 300px; padding: 40px; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--c-primary); }
+        input, textarea, select {
+            width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 8px;
+            font-family: inherit; font-size: 1rem; transition: 0.3s;
+        }
+        input:focus { border-color: var(--c-accent); }
+
+        .btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white; border: none; padding: 18px 40px;
+            font-size: 1.1rem; font-weight: bold; border-radius: 50px;
+            cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            transition: transform 0.2s;
+            text-decoration: none;
+        }
+        .btn:hover { transform: scale(1.02); }
+
+        /* ANIMATIONS */
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* FOOTER */
+        footer { background: var(--c-primary-dark); color: rgba(255,255,255,0.7); text-align: center; padding: 60px 20px; }
+
+        @media(max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .reg-wrapper { flex-direction: column; }
+            .timer-box { gap: 10px; }
+            .time-unit { min-width: 50px; padding: 8px; }
+            .time-val { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <img src="https://i.postimg.cc/RVVdHym8/RNP-LOGO.png" alt="RNP Logo" class="loader-logo">
+        <div style="width: 200px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;">
+            <div style="width: 100%; height: 100%; background: var(--c-accent); animation: loading 1.5s infinite translateX(-100%);"></div>
+        </div>
+        <style>@keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }</style>
+    </div>
+
+    <header>
+        <div class="hero-bg" id="parallax-bg"></div>
+        <div class="hero-content">
+            <img src="https://i.postimg.cc/RVVdHym8/RNP-LOGO.png" alt="Ramgarh Nagarik Parishad" class="main-logo">
+            <h3 class="en gold" style="letter-spacing: 4px; margin-bottom: 10px;">RAMGARH NAGARIK PARISHAD</h3>
+            <h1 class="hero-title en">Winter Picnic</h1>
+            <h2 class="hero-title en" style="font-size: 2rem; color: var(--c-accent);">2026</h2>
+            
+            <p style="font-size: 1.2rem; margin-top: 10px;">Saath • Seva • Samarpan</p>
+            
+            <div class="timer-box" id="countdown">
+                </div>
+
+            <br><br>
+            <a href="#register" class="btn" style="background: var(--c-accent); color: var(--c-primary-dark); width: auto; display: inline-flex; padding: 12px 35px;">
+                अभी पंजीकरण करें ↓
+            </a>
+        </div>
+    </header>
+
+    <section>
+        <div class="container text-center">
+            <div class="section-head reveal">
+                <h2>हमारा उद्देश्य</h2>
+            </div>
+            <p class="reveal" style="font-size: 1.4rem; max-width: 800px; margin: 0 auto; color: #555;">
+                "रामगढ़ नागरिक परिषद परिवार के सभी <strong>Parishad Sathi</strong> एवं उनके परिवारजनों के लिए यह विंटर पिकनिक केवल एक मनोरंजन कार्यक्रम नहीं, बल्कि <strong>आपसी जुड़ाव</strong>, <strong>पारिवारिक मिलन</strong> और <strong>सामूहिक आनंद</strong> का एक विशेष अवसर है..."
+            </p>
+        </div>
+    </section>
+
+    <section style="background: #f4f4f4;">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>आकर्षण (Highlights)</h2>
+            </div>
+            
+            <div class="card-grid">
+                <div class="feature-card reveal">
+                    <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Venue">
+                    <div class="card-body">
+                        <h3 class="gold">📍 भव्य स्थान</h3>
+                        <h4 style="margin: 10px 0;">श्री हरि कानन, नरेंद्रपुर</h4>
+                        <p style="color: #666;">प्रकृति की गोद में एक विशाल और सुंदर रिसॉर्ट, जहाँ बच्चे और बड़े खुलकर आनंद ले सकें।</p>
+                    </div>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Food">
+                    <div class="card-body">
+                        <h3 class="gold">🍱 शाही दावत</h3>
+                        <h4 style="margin: 10px 0;">नाश्ते से लेकर हाई-टी तक</h4>
+                        <p style="color: #666;">गरमा-गरम कचौड़ी, लजीज बुफे लंच और शाम की चाय के साथ पकौड़े।</p>
+                    </div>
+                </div>
+
+                <div class="feature-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=800" class="card-img" alt="Fun">
+                    <div class="card-body">
+                        <h3 class="gold">🎉 मनोरंजन</h3>
+                        <h4 style="margin: 10px 0;">DJ, गेम्स और मस्ती</h4>
+                        <p style="color: #666;">सभी उम्र के लिए विशेष खेल, हौज़ी और अंत्याक्षरी का आयोजन।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="register">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>पंजीकरण (Registration)</h2>
+            </div>
+
+            <div class="reg-wrapper reveal">
+                <div class="reg-visual">
+                    <div style="text-align: center; color: white; position: relative; z-index: 2;">
+                        <img src="https://i.postimg.cc/RVVdHym8/RNP-LOGO.png" width="100" style="margin-bottom: 20px;">
+                        <h3>18 जनवरी 2026</h3>
+                        <p>समय शेष नहीं है, अपनी सीट अभी सुरक्षित करें।</p>
+                        <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-top: 20px;">
+                            <span class="gold" style="font-size: 1.5rem; font-weight: bold;">₹800/-</span>
+                            <br>प्रति व्यक्ति (All Inclusive)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reg-form">
+                    <div style="background: #fff3cd; color: #856404; padding: 10px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9rem;">
+                        <strong>⚠️ ध्यान दें:</strong> यह फॉर्म सीधे WhatsApp पर मैसेज तैयार करेगा।
+                    </div>
+
+                    <div class="input-group">
+                        <label>आपका नाम (Your Name)</label>
+                        <input type="text" id="regName" placeholder="उदा. सुरेश कुमार">
+                    </div>
+
+                    <div class="input-group">
+                        <label>कुल सदस्य (Total Members including you)</label>
+                        <select id="regCount">
+                            <option value="1">1 (स्वयं)</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="5+">5 से अधिक</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>कोई विशेष संदेश? (Optional)</label>
+                        <textarea id="regNote" rows="2" placeholder="उदा. जैन भोजन चाहिए"></textarea>
+                    </div>
+
+                    <button onclick="generateWhatsAppLink()" class="btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.001.572 2.135.882 3.34.882h.005c3.181 0 5.768-2.587 5.768-5.766 0-1.545-.601-2.997-1.694-4.089-1.094-1.094-2.545-1.691-4.613-1.691zm0-2.222c6.349 0 11.511 4.258 11.511 9.511 0 5.252-5.162 9.511-11.511 9.511-2.031 0-3.924-.46-5.592-1.25l-6.439 1.688 1.719-6.273c-1.129-1.89-1.782-4.095-1.782-6.438 0-5.253 5.162-9.511 11.511-9.511z"/></svg>
+                        WhatsApp पर भेजें
+                    </button>
+                    <p style="font-size: 0.8rem; color: #777; margin-top: 10px; text-align: center;">
+                        क्लिक करने पर आपका WhatsApp खुलेगा।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <img src="https://i.postimg.cc/RVVdHym8/RNP-LOGO.png" width="80" style="opacity: 0.8; margin-bottom: 20px;">
+        <h3 class="gold en">RAMGARH NAGARIK PARISHAD</h3>
+        <p>Saath • Seva • Samarpan</p>
+        <p style="margin-top: 30px; font-size: 0.8rem;">&copy; 2026 Designed for Community.</p>
+    </footer>
+
+    <script>
+        // ============================================
+        // ✅ SETUP COMPLETE: ORGANIZER PHONE NUMBER
+        // ============================================
+        const ORGANIZER_PHONE = "918276810555"; 
+        // ============================================
+
+        // 1. PRELOADER
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').style.transform = 'translateY(-100%)';
+            }, 1000);
+        });
+
+        // 2. PARALLAX EFFECT
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const hero = document.getElementById('parallax-bg');
+            if(window.innerWidth > 768) {
+                hero.style.transform = `scale(1.1) translateY(${scroll * 0.4}px)`;
+            }
+        });
+
+        // 3. COUNTDOWN TIMER
+        const eventDate = new Date('January 18, 2026 09:00:00').getTime();
+        const timerEl = document.getElementById('countdown');
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            if (distance < 0) {
+                timerEl.innerHTML = "<div class='time-val'>Event Started!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            timerEl.innerHTML = `
+                <div class="time-unit"><span class="time-val">${days}</span><span class="time-lbl">Days</span></div>
+                <div class="time-unit"><span class="time-val">${hours}</span><span class="time-lbl">Hrs</span></div>
+                <div class="time-unit"><span class="time-val">${minutes}</span><span class="time-lbl">Min</span></div>
+            `;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // 4. SCROLL REVEAL
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 5. DYNAMIC WHATSAPP GENERATOR
+        function generateWhatsAppLink() {
+            const name = document.getElementById('regName').value.trim();
+            const count = document.getElementById('regCount').value;
+            const note = document.getElementById('regNote').value.trim();
+
+            if (!name) {
+                alert("कृपया अपना नाम दर्ज करें (Please enter your name)");
+                document.getElementById('regName').focus();
+                return;
+            }
+
+            // Constructing the Message in Hindi
+            let message = `नमस्कार,\n\n`;
+            message += `मेरा नाम *${name}* है।\n`;
+            message += `मैं रामगढ़ नागरिक परिषद के Winter Picnic 2026 (दिनांक 18.01.2026) में अपनी उपस्थिति की पुष्टि करता/करती हूँ।\n\n`;
+            message += `मैं अपने साथ *${count}* परिवारजन/सदस्य लेकर आऊँगा/आऊँगी।\n`;
+            
+            if (note) {
+                message += `\nविशेष जानकारी: ${note}\n`;
+            }
+            
+            message += `\nधन्यवाद।`;
+
+            // Encoding and Redirecting
+            const encodedMsg = encodeURIComponent(message);
+            const finalLink = `https://wa.me/${ORGANIZER_PHONE}?text=${encodedMsg}`;
+
+            window.open(finalLink, '_blank');
+        }
+    </script>
+</body>
+</html>
